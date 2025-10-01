@@ -3,8 +3,7 @@ name: Docker Build and Scan
 on:
   push:
     branches: [main, develop, alpha_release*]
-  pull_request:
-    branches: [main, develop, alpha_release*]
+  pull_request: {}
   workflow_dispatch:
 
 concurrency:
