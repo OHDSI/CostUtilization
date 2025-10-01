@@ -1,0 +1,27 @@
+# VCS
+.git
+.github
+.gitignore
+
+# R environment files
+.Rhistory
+.Rproj.user
+.Rdata
+*.Rproj
+
+# CI configuration
+.pre-commit-config.yaml
+Dockerfile
+.dockerignore
+
+# Documentation and Artifacts
+man/
+docs/
+vignettes/
+*.md
+LICENSE
+
+# Exclude the local renv library (it will be restored in the container)
+renv/library/
+renv/local/
+renv/cache/

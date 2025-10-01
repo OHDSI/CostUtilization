@@ -1,0 +1,43 @@
+# See https://pre-commit.com for more information
+# R specific hooks: https://lorenzwalthert.github.io/precommit/
+# Note: R-specific hooks require R and the 'precommit' R package to be installed locally.
+fail_fast: true
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    # Pinned to SHA for v4.6.0
+    rev: 1382118601d0331c0c6b42728621007700329b37
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: mixed-line-ending
+      - id: check-merge-conflict
+
+  # R-specific hooks
+  - repo: https://github.com/lorenzwalthert/precommit
+    # Pinned to SHA for v0.3.3
+    rev: 364315611d49a117902e200726581b59ecc3f40c
+    hooks:
+      # Use styler for auto-formatting R code (OHDSI/Tidyverse standard)
+      - id: style-files
+        args: [--style_pkg=styler, --style_fun=tidyverse_style]
+      # Ensure roxygen2 documentation is up-to-date
+      - id: roxygenize
+      # Check that dependencies in DESCRIPTION and roxygen comments are consistent
+      - id: deps-in-desc
+      # Ensure renv is active (HADES requirement)
+      - id: renv-activated
+
+  # Dockerfile linting
+  # We use a local definition to run Hadolint via Docker, avoiding local installation requirements.
+  - repo: local
+    hooks:
+      - id: hadolint
+        name: Hadolint Dockerfile Linter
+        entry: hadolint/hadolint:v2.12.0 hadolint
+        language: docker_image
+        types: [dockerfile]
